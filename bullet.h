@@ -1,0 +1,53 @@
+#pragma once
+
+#include "classes.h"
+#include "functions.h"
+#include "data.h"
+
+Bullet::Bullet(int p_id, Vector2f p_position, Vector2f p_DirVec, float p_damage, int p_pierce) {
+	id = p_id;
+	position = p_position;
+	DirVec = p_DirVec;
+	damage = p_damage;
+	pierce = p_pierce;
+}
+
+void Bullet::update() {
+
+	position += ObjectOffset;
+	bool collided = 0;
+
+	if (position.x - size < 1 or position.y - size < 1 or position.y + size > window.size.y - 1 or position.x + size > window.size.x - 1) {
+		if (position.x - size < 1) { expansion += Vector2f(punch, 0); };
+		if (position.x + size > window.size.x - 1) { expansion += Vector2f(-punch, 0); };
+		if (position.y - size < 1) { expansion += Vector2f(0, punch); };
+		if (position.y + size > window.size.y - 1) { expansion += Vector2f(0, -punch); };
+
+		collided = true;
+		pierce = 1;
+	}
+
+	position += DirVec * 13;
+
+	for (Enemy &enemy in enemies) {
+		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2)) {
+			collided = enemy.collided(id, 1, 0, position);
+		}
+	}
+
+	if (collided) {
+		pierce--;
+		if (!pierce) {
+			for (int i = 0; i < bullets.size(); i++) {
+				if (bullets[i].id == id) {
+					bullets.erase(bullets.begin() + i, bullets.begin() + i + 1);
+					break;
+				}
+			}
+		}
+	}
+}
+
+void Bullet::draw(void) {
+	DrawCircle(position.x, position.y, size, WHITE);
+}

@@ -90,9 +90,10 @@ struct Vector2f {
 
 	bool operator <= (Vector2f var) { return (sqrt(pow(var.x, 2) + pow(var.y, 2)) >= sqrt(pow(x, 2) + pow(y, 2))); }
 
-	bool operator < (Vector2f var) { return (sqrt(pow(var.x, 2) + pow(var.y, 2)) > sqrt(pow(x, 2) + pow(y, 2))); }
-
-	bool operator > (Vector2f var) { return (sqrt(pow(var.x, 2) + pow(var.y, 2)) < sqrt(pow(x, 2) + pow(y, 2))); }
+	bool operator < (Vector2f var) { return (x < var.x or y < var.y); }
+	bool operator < (double n) { return (x < n or y < n); }
+	bool operator > (Vector2f var) { return (x > var.x or y > var.y); }
+	bool operator > (double n) { return (x > n or y > n); }
 
 	Vector2f operator + (float n) { return Vector2f(x + n, y + n); }
 	Vector2f operator + (Vector2f n) { return Vector2f(x + n.x, y + n.y); }
@@ -126,5 +127,9 @@ struct Vector2f {
 		vector.x = x;
 		vector.y = y;
 		return vector;
+	}
+
+	Vector2f abs() {
+		return Vector2f(::abs(x), ::abs(y));
 	}
 };
