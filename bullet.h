@@ -4,10 +4,11 @@
 #include "functions.h"
 #include "data.h"
 
-Bullet::Bullet(int p_id, Vector2f p_position, Vector2f p_DirVec, float p_damage, int p_pierce) {
+inline Bullet::Bullet(int p_id, Vector2f p_position, Vector2f p_DirVec, float p_damage, int p_pierce) {
 	id = p_id;
 	position = p_position;
 	DirVec = p_DirVec;
+	DirVec.normalize();
 	damage = p_damage;
 	pierce = p_pierce;
 }
@@ -31,7 +32,7 @@ void Bullet::update() {
 
 	for (Enemy &enemy in enemies) {
 		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2)) {
-			collided = enemy.collided(id, 1, 0, position);
+			collided = enemy.collided(id, 1, FREEZE, DirVec);
 		}
 	}
 
@@ -46,6 +47,7 @@ void Bullet::update() {
 			}
 		}
 	}
+
 }
 
 void Bullet::draw(void) {

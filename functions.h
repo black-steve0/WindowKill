@@ -55,7 +55,7 @@ void shoot() {
 	bulletCurrent = std::chrono::high_resolution_clock::now();
 	if ((bulletGoal - bulletCurrent).count() / (TICK2SEC / 2)) {
 		Vector2f VectorDirection = Vector2f(cos((player.rotation - 90) * DEG2RAD), sin((player.rotation - 90) * DEG2RAD));
-		bullets.push_back(Bullet(BulletIdCount++, player.position, VectorDirection, 1, 10));
+		bullets.push_back(Bullet(BulletIdCount++, player.position, VectorDirection, 1, 1));
 		bulletGoal = std::chrono::high_resolution_clock::now();
 	}
 }

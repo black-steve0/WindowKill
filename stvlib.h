@@ -132,4 +132,16 @@ struct Vector2f {
 	Vector2f abs() {
 		return Vector2f(::abs(x), ::abs(y));
 	}
+
+	float magnitude() const {
+		return std::sqrt(x * x + y * y);
+	}
+
+	void normalize() {
+		float mag = magnitude();
+		if (mag != 0.0f) {
+			x /= mag;
+			y /= mag;
+		}
+	}
 };

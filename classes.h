@@ -34,8 +34,10 @@ struct Enemy {
 	int sides;
 	float health;
 	float rotation = 0;
-	int id;
+	int stunned = 0;
+	int id = 0;
 	std::vector<int> ids;
+	std::vector<float> effects;
 
 	Enemy(int p_id, Vector2f p_position, int p_sides);
 
@@ -56,4 +58,16 @@ struct Bullet {
 
 	void update(void);
 	void draw(void);
+};
+
+struct Button {
+	Vector2f position;
+	Vector2f size;
+	Colorf color;
+	std::string text;
+	Texture image;
+
+	Button(Vector2f p_position, Vector2f p_size, std::string p_text, Colorf p_color, Texture p_image = Texture());
+
+	void update(void);
 };

@@ -140,6 +140,7 @@
     <ClInclude Include="headers.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="raylib.h" />
+    <ClInclude Include="shop.h" />
     <ClInclude Include="stvlib.h" />
   </ItemGroup>
   <ItemGroup>

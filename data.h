@@ -3,12 +3,16 @@
 #include "headers.h"
 #include "classes.h"
 
-#define ORIGIN_WINDOW_SIZE Vector2f(400,400)
+enum {
+	FREEZE = 1, 
+	BURN = 2,
+};
+
 #define TICK2SEC  1000000000
 #define TICK2MSEC  1000000
 #define in :
 
-Window window(400, 400);
+Window window(750, 750);
 Player player;
 
 Vector2f ObjectOffset;
@@ -17,6 +21,7 @@ int ticks;
 int BulletIdCount = 0;
 int EnemyIdCount = 0;
 int punch = 20;
+bool shopOn = 0;
 Vector2f expansion;
 std::vector<Bullet> bullets;
 std::vector<Enemy> enemies;
