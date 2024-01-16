@@ -133,6 +133,7 @@
   <ItemGroup>
     <ClInclude Include="bullet.h" />
     <ClInclude Include="classes.h" />
+    <ClInclude Include="coins.h" />
     <ClInclude Include="data.h" />
     <ClInclude Include="enemy.h" />
     <ClInclude Include="functions.h" />

@@ -1,21 +1,24 @@
 #pragma once
 
+#include "coins.h"
 #include "bullet.h"
 #include "player.h"
 #include "enemy.h"
 
 void gameloop() {
 	if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) shoot();
-	//if (IsKeyDown(KEY_SPACE)) enemies.push_back(Enemy(EnemyIdCount++, player.position, 3));
 
 	tickCurrent = std::chrono::high_resolution_clock::now();
 	if ((tickCurrent - tickGoal).count() > TICK2SEC / 60) {
 		ticks++;
 		if (ticks % 3 == 1) player.hit = 0;
-
+		if (ticks % 100 == 1)  enemies.push_back(
+			Enemy(EnemyIdCount++, 
+			player.position + Vector2f(window.size.x * (rand() % 2 * -2 + 1) + rand() % 100, window.size.y * (rand() % 2 * -2 + 1) + rand() % 100), 
+			rand()%4+3));
 		ObjectOffset = Vector2f(0, 0);
 		expand();
-		//shrink();
+		shrink();
 
 		if (IsKeyDown(KEY_W)) player.move(Vector2f(0, -1));
 		if (IsKeyDown(KEY_A)) player.move(Vector2f(-1, 0));
@@ -28,6 +31,9 @@ void gameloop() {
 		}
 		for (Enemy& enemy : enemies) {
 			enemy.update();
+		}
+		for (CoinEntity& coinEntity : coinEntities) {
+			coinEntity.update();
 		}
 
 		SetWindowSize(window.size.x, window.size.y);
@@ -45,5 +51,11 @@ void renderloop() {
 	for (Enemy enemy : enemies) {
 		enemy.draw();
 	}
+	for (CoinEntity coinEntity : coinEntities) {
+		coinEntity.draw();
+	}
+
 	player.draw();
+	DrawCircle(27.5, 27.5, 5, PURPLE);
+	DrawTextEx(font, std::to_string(coin).c_str(), Vector2f(50, 0), 72, 0, PURPLE);
 }

@@ -18,14 +18,22 @@ Player player;
 Vector2f ObjectOffset;
 
 int ticks;
-int BulletIdCount = 0;
-int EnemyIdCount = 0;
 int punch = 20;
+int coin = 0;
 bool shopOn = 0;
 Vector2f expansion;
+
 std::vector<Bullet> bullets;
 std::vector<Enemy> enemies;
+std::vector<CoinEntity> coinEntities;
+
+int BulletIdCount = 0;
+int EnemyIdCount = 0;
+int CoinIdCount = 0;
+
 std::chrono::time_point<std::chrono::steady_clock> bulletGoal;
 std::chrono::time_point<std::chrono::steady_clock> bulletCurrent;
 std::chrono::time_point<std::chrono::steady_clock> tickGoal;
 std::chrono::time_point<std::chrono::steady_clock> tickCurrent;
+
+Font font;

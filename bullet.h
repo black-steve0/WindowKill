@@ -25,19 +25,19 @@ void Bullet::update() {
 		if (position.y + size > window.size.y - 1) { expansion += Vector2f(0, -punch); };
 
 		collided = true;
-		pierce = 1;
+		pierce = 0;
 	}
 
 	position += DirVec * 13;
 
 	for (Enemy &enemy in enemies) {
-		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2)) {
+		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2) && pierce) {
 			collided = enemy.collided(id, 1, FREEZE, DirVec);
+			pierce--;
 		}
 	}
 
 	if (collided) {
-		pierce--;
 		if (!pierce) {
 			for (int i = 0; i < bullets.size(); i++) {
 				if (bullets[i].id == id) {

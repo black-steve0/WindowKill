@@ -30,14 +30,14 @@ struct Player {
 struct Enemy {
 	Vector2f position;
 	int size = 25;
-	int speed = 5;
+	int speed = 3;
 	int sides;
 	float health;
 	float rotation = 0;
 	int stunned = 0;
 	int id = 0;
-	std::vector<int> ids;
 	std::vector<float> effects;
+	std::vector<int> ids;
 
 	Enemy(int p_id, Vector2f p_position, int p_sides);
 
@@ -70,4 +70,17 @@ struct Button {
 	Button(Vector2f p_position, Vector2f p_size, std::string p_text, Colorf p_color, Texture p_image = Texture());
 
 	void update(void);
+};
+
+struct CoinEntity {
+	Vector2f position;
+	int radius = 5;
+	int value;
+	int increment = 0;
+	int id;
+
+	CoinEntity(int p_id, Vector2f p_position, int value = 1);
+
+	void update(void);
+	void draw(void);
 };
