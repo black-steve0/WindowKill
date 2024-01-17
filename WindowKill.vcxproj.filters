@@ -56,6 +56,12 @@
     <ClInclude Include="coins.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="HexBoss.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="bossbullet.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

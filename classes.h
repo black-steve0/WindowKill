@@ -84,3 +84,40 @@ struct CoinEntity {
 	void update(void);
 	void draw(void);
 };
+
+struct HexBoss {
+	Vector2f direction;
+	Vector2f position;
+	int size = 100;
+	int id;
+	int rotation = 0;
+	int casting = 0;
+	int health = 75;
+	std::vector<int> ids;
+
+	HexBoss(int p_id, Vector2f p_position) {
+		id = p_id;
+		position = p_position;
+	}
+
+	void update(void);
+	void draw(void);
+	bool collided(int damage, int p_id);
+};
+
+struct BossBullet {
+	Vector2f position;
+	int size = 5;
+	int id;
+	Vector2f DirVec;
+	float damage = 1;
+
+	BossBullet(int p_id, Vector2f p_position, Vector2f p_DirVec) {
+		id = p_id;
+		position = p_position;
+		DirVec = p_DirVec;
+	}
+
+	void update(void);
+	void draw(void);
+};

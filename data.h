@@ -26,10 +26,14 @@ Vector2f expansion;
 std::vector<Bullet> bullets;
 std::vector<Enemy> enemies;
 std::vector<CoinEntity> coinEntities;
+std::vector<HexBoss> hexBosses;
+std::vector<BossBullet> bossBullets;
 
+int BossBulletIdCount = 0;
 int BulletIdCount = 0;
 int EnemyIdCount = 0;
 int CoinIdCount = 0;
+int HexBossIdCount = 0;
 
 std::chrono::time_point<std::chrono::steady_clock> bulletGoal;
 std::chrono::time_point<std::chrono::steady_clock> bulletCurrent;

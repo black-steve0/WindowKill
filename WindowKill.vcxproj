@@ -131,6 +131,7 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="bossbullet.h" />
     <ClInclude Include="bullet.h" />
     <ClInclude Include="classes.h" />
     <ClInclude Include="coins.h" />
@@ -139,6 +140,7 @@
     <ClInclude Include="functions.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="headers.h" />
+    <ClInclude Include="HexBoss.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="raylib.h" />
     <ClInclude Include="shop.h" />

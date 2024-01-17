@@ -23,7 +23,7 @@ void Player::update() {
 		}
 	}
 
-	position += push / 2;
+	//position += push / 2;
 	push /= 2;
 
 	if (position.x < size + 1) position.x = size + 1;

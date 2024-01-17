@@ -10,9 +10,9 @@ Enemy::Enemy(int p_id, Vector2f p_position, int p_sides) {
 	position = p_position;
 	sides = p_sides;
 	health = 5;
-	if (sides < 0) {
-		health = ((sides == 3) ? 1 : (health * (sides - 2)));
-		speed = 10 - sides;
+	if (sides > 0) {
+		health = ((sides == 3) ? 2 : (health * (sides - 3)));
+		speed = 7 - sides;
 	}
 
 	effects = {0,0,0,0};

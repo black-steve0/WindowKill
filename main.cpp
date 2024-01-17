@@ -7,7 +7,9 @@ void main() {
 	SetWindowState(FLAG_WINDOW_UNDECORATED);
 	SetTargetFPS(GetMonitorRefreshRate(0));
 
-	font = LoadFontEx("fonts/SimpleStylist-Yz2ML.otf", 72, NULL, NULL);
+	font = LoadFontEx("fonts/static/SourceCodePro-Medium.ttf", 72, NULL, NULL);
+
+	hexBosses.push_back(HexBoss(HexBossIdCount++, window.size/2));
 
 	while (!WindowShouldClose()) {
 

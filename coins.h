@@ -14,7 +14,7 @@ void CoinEntity::update() {
 	increment++;
 	position += ObjectOffset + Vector2f(log10(increment) / increment, (cos(increment * DEG2RAD) * RAD2DEG) / (increment * 3));
 	if (CheckCollisionCircles(position, radius, player.position, player.size)) {
-		coin++;
+		coin+=value;
 		for (int i = 0; i < coinEntities.size(); i++) {
 			if (coinEntities[i].id == id) {
 				coinEntities.erase(coinEntities.begin() + i, coinEntities.begin() + i + 1);

@@ -4,6 +4,8 @@
 #include "bullet.h"
 #include "player.h"
 #include "enemy.h"
+#include "HexBoss.h"
+#include "bossbullet.h"
 
 void gameloop() {
 	if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) shoot();
@@ -35,6 +37,12 @@ void gameloop() {
 		for (CoinEntity& coinEntity : coinEntities) {
 			coinEntity.update();
 		}
+		for (HexBoss& hexBoss : hexBosses) {
+			hexBoss.update();
+		}
+		for (BossBullet& bossBullet : bossBullets) {
+			bossBullet.update();
+		}
 
 		SetWindowSize(window.size.x, window.size.y);
 		tickGoal = std::chrono::high_resolution_clock::now();
@@ -53,6 +61,12 @@ void renderloop() {
 	}
 	for (CoinEntity coinEntity : coinEntities) {
 		coinEntity.draw();
+	}
+	for (HexBoss hexBoss : hexBosses) {
+		hexBoss.draw();
+	}
+	for (BossBullet bossBullet : bossBullets) {
+		bossBullet.draw();
 	}
 
 	player.draw();

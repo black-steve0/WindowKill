@@ -32,8 +32,14 @@ void Bullet::update() {
 
 	for (Enemy &enemy in enemies) {
 		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2) && pierce) {
-			collided = enemy.collided(id, 1, FREEZE, DirVec);
+			collided = enemy.collided(id, damage, FREEZE, DirVec);
 			pierce--;
+		}
+	}
+	for (HexBoss& hexBoss in hexBosses) {
+		if (CheckCollisionCircles(position, size, hexBoss.position, hexBoss.size / 2) && pierce) {
+			collided = hexBoss.collided(damage, id);
+			pierce=0;
 		}
 	}
 
