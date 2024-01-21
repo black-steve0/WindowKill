@@ -10,7 +10,7 @@ void BossBullet::update() {
 	position += ObjectOffset;
 	bool collided = 0;
 
-	if (position.x - size < 1 or position.y - size < 1 or position.y + size > window.size.y - 1 or position.x + size > window.size.x - 1) {
+	if (ticks%1000==0) {
 		collided = true;
 	}
 
@@ -19,8 +19,6 @@ void BossBullet::update() {
 	}
 
 	position += DirVec * 10;
-
-	
 
 	if (collided) {
 		for (int i = 0; i < bossBullets.size(); i++) {

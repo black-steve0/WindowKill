@@ -121,3 +121,27 @@ struct BossBullet {
 	void update(void);
 	void draw(void);
 };
+
+struct SnakeBossBody {
+
+	Vector2f direction;
+	Vector2f position;
+	int size = 50;
+	int id;
+	int targetId;
+	int rotation = 0;
+	int health = 25;
+	int leader = 0;
+	std::vector<int> ids;
+
+	SnakeBossBody(int p_id, int p_targetId, bool p_leader, Vector2f p_position) {
+		id = p_id;
+		position = p_position;
+		targetId = p_targetId;
+		leader = p_leader;
+	}
+
+	void update(void);
+	void draw(void);
+	bool collided(int damage, int p_id);
+};

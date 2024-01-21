@@ -9,7 +9,10 @@ void main() {
 
 	font = LoadFontEx("fonts/static/SourceCodePro-Medium.ttf", 72, NULL, NULL);
 
-	hexBosses.push_back(HexBoss(HexBossIdCount++, window.size/2));
+	snakeBossBodies.push_back(SnakeBossBody(SnakeBossBodyIdCount++, SnakeBossBodyIdCount, 1, window.size / 2 + Vector2f(100, 0)));
+	for (int i = 0; i < 7; i++) {
+		snakeBossBodies.push_back(SnakeBossBody(SnakeBossBodyIdCount++, SnakeBossBodyIdCount-1, 0, window.size / 2 + Vector2f(i*110+100, 0)));
+	}
 
 	while (!WindowShouldClose()) {
 

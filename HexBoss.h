@@ -10,8 +10,21 @@ void HexBoss::update() {
 	direction += ObjectOffset;
 	rotation += 1 + min(max(2*sin(casting/15.91)+2,0), 2)*5;
 
-	if (ticks % (60 * 2) == 1) {
+	if (ticks % (60 * 2) == 0) {
 		casting = 100;
+	}
+
+	std::cout << ticks % (60 * 4) << std::endl;
+	if (ticks % (60 * 4) > 200) {
+		size++;
+	}
+
+	if (ticks % (60 * 4) < 40) {
+		if (!(size == 100)) size--;
+	}
+
+	if (ticks % (60 * 4) == 0) {
+		position = Vector2f(rand() % (int)window.size.x, rand() % (int)window.size.y);
 	}
 
 	if (rotation % 60 == 0 && casting) {
@@ -25,7 +38,6 @@ void HexBoss::update() {
 		casting--;
 		if (casting == 15) {
 			direction = player.position;
-			if ((position - player.position).abs() > 25) rotation = bearing(position, player.position);
 			float rotation2 = 0;
 			rotation2 = bearing(position, player.position)*-1;
 			Vector2f VectorDirection = Vector2f(cos((rotation2 + 90) * DEG2RAD), sin((rotation2 + 90) * DEG2RAD));
@@ -44,7 +56,7 @@ void HexBoss::draw() {
 		}
 		DrawLineEx(position, position + direction, min(5 - min(casting, 5), 5), WHITE);
 	}
-	DrawPolyLinesEx(position, 6, size, rotation, 5, RED);
+	DrawPolyLinesEx(position, 6, size, rotation, 5, Colorf(RED.r, RED.g, RED.b, (int)255 / 50 * (50 -(size-100))));
 }
 
 bool HexBoss::collided(int damage, int p_id) {

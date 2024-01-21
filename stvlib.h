@@ -137,11 +137,12 @@ struct Vector2f {
 		return std::sqrt(x * x + y * y);
 	}
 
-	void normalize() {
+	Vector2f normalize() {
 		float mag = magnitude();
 		if (mag != 0.0f) {
 			x /= mag;
 			y /= mag;
 		}
+		return Vector2f(x,y);
 	}
 };

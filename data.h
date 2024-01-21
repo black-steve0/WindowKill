@@ -12,13 +12,14 @@ enum {
 #define TICK2MSEC  1000000
 #define in :
 
+
 Window window(750, 750);
 Player player;
 
 Vector2f ObjectOffset;
 
 int ticks;
-int punch = 20;
+int punch = 50;
 int coin = 0;
 bool shopOn = 0;
 Vector2f expansion;
@@ -28,12 +29,14 @@ std::vector<Enemy> enemies;
 std::vector<CoinEntity> coinEntities;
 std::vector<HexBoss> hexBosses;
 std::vector<BossBullet> bossBullets;
+std::vector<SnakeBossBody> snakeBossBodies;
 
 int BossBulletIdCount = 0;
 int BulletIdCount = 0;
 int EnemyIdCount = 0;
 int CoinIdCount = 0;
 int HexBossIdCount = 0;
+int SnakeBossBodyIdCount = 0;
 
 std::chrono::time_point<std::chrono::steady_clock> bulletGoal;
 std::chrono::time_point<std::chrono::steady_clock> bulletCurrent;

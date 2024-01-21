@@ -144,6 +144,7 @@
     <ClInclude Include="player.h" />
     <ClInclude Include="raylib.h" />
     <ClInclude Include="shop.h" />
+    <ClInclude Include="SnakeBoss.h" />
     <ClInclude Include="stvlib.h" />
   </ItemGroup>
   <ItemGroup>
