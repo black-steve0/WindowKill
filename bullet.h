@@ -14,7 +14,6 @@ inline Bullet::Bullet(int p_id, Vector2f p_position, Vector2f p_DirVec, float p_
 }
 
 void Bullet::update() {
-
 	position += ObjectOffset;
 	bool collided = 0;
 
@@ -30,16 +29,22 @@ void Bullet::update() {
 
 	position += DirVec * 13;
 
-	for (Enemy &enemy in enemies) {
-		if (CheckCollisionCircles(position, size, enemy.position, enemy.size/2) && pierce) {
+	for (Enemy& enemy in enemies) {
+		if (CheckCollisionCircles(position, size, enemy.position, enemy.size / 2) && pierce) {
 			collided = enemy.collided(id, damage, FREEZE, DirVec);
 			pierce--;
 		}
 	}
 	for (HexBoss& hexBoss in hexBosses) {
-		if (CheckCollisionCircles(position, size, hexBoss.position, hexBoss.size / 2) && pierce) {
+		if (CheckCollisionCircles(position, size, hexBoss.position, hexBoss.size / 1.8) && pierce) {
 			collided = hexBoss.collided(damage, id);
-			pierce=0;
+			pierce = 0;
+		}
+	}
+	for (SnakeBossBody& snakeBoss in snakeBossBodies) {
+		if (CheckCollisionCircles(position, size, snakeBoss.position, snakeBoss.size) && pierce) {
+			collided = snakeBoss.collided(damage, id);
+			pierce = 0;
 		}
 	}
 
@@ -53,7 +58,6 @@ void Bullet::update() {
 			}
 		}
 	}
-
 }
 
 void Bullet::draw(void) {

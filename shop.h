@@ -13,6 +13,5 @@ inline Button::Button(Vector2f p_position, Vector2f p_size, std::string p_text, 
 Button close(Vector2f(), Vector2f(), "1"s, WHITE);
 using namespace std;
 void shop123() {
-
 	DrawRectangleRoundedLines(Rectf(close.position, close.size), 5, 0, 10, WHITE);
 }

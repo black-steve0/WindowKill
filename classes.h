@@ -24,7 +24,6 @@ struct Player {
 	void move(Vector2f vector);
 	void update(void);
 	void draw(void);
-
 };
 
 struct Enemy {
@@ -123,7 +122,6 @@ struct BossBullet {
 };
 
 struct SnakeBossBody {
-
 	Vector2f direction;
 	Vector2f position;
 	int size = 50;

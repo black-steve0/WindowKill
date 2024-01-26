@@ -10,12 +10,13 @@ void BossBullet::update() {
 	position += ObjectOffset;
 	bool collided = 0;
 
-	if (ticks%1000==0) {
+	if (ticks % 1000 == 0) {
 		collided = true;
 	}
 
 	if (CheckCollisionCircles(position, size, player.position, player.size)) {
 		collided = true;
+		player.push += DirVec*50;
 	}
 
 	position += DirVec * 10;
@@ -28,7 +29,6 @@ void BossBullet::update() {
 			}
 		}
 	}
-
 }
 void BossBullet::draw() {
 	DrawCircleLines(position.x, position.y, size, RED);

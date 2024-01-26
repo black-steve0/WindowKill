@@ -8,7 +8,7 @@
 void HexBoss::update() {
 	position += ObjectOffset;
 	direction += ObjectOffset;
-	rotation += 1 + min(max(2*sin(casting/15.91)+2,0), 2)*5;
+	rotation += 1 + min(max(2 * sin(casting / 15.91) + 2, 0), 2) * 5;
 
 	if (ticks % (60 * 2) == 0) {
 		casting = 100;
@@ -28,8 +28,8 @@ void HexBoss::update() {
 	}
 
 	if (rotation % 60 == 0 && casting) {
-		for (int i = 0; i < 6; i++){
-			Vector2f ver = Vector2f(cos((rotation + 90 + i*60) * DEG2RAD), sin((rotation + 90 + i * 60) * DEG2RAD));
+		for (int i = 0; i < 6; i++) {
+			Vector2f ver = Vector2f(cos((rotation + 90 + i * 60) * DEG2RAD), sin((rotation + 90 + i * 60) * DEG2RAD));
 			bossBullets.push_back(BossBullet(BossBulletIdCount++, position, ver));
 		}
 	}
@@ -39,24 +39,23 @@ void HexBoss::update() {
 		if (casting == 15) {
 			direction = player.position;
 			float rotation2 = 0;
-			rotation2 = bearing(position, player.position)*-1;
+			rotation2 = bearing(position, player.position) * -1;
 			Vector2f VectorDirection = Vector2f(cos((rotation2 + 90) * DEG2RAD), sin((rotation2 + 90) * DEG2RAD));
 			direction = VectorDirection * -1000;
 		}
 	}
-	
 }
 
 void HexBoss::draw() {
 	if (casting) {
 		int length = 15;
 		DrawCircleLines(position.x, position.y, 20, WHITE);
-		for (int i = 0; i < 25; i+=2) {
+		for (int i = 0; i < 25; i += 2) {
 			DrawCircleSectorLines(position, 20, length * i + rotation, length * (i + 1) + rotation - 2, 0, BLACK);
 		}
 		DrawLineEx(position, position + direction, min(5 - min(casting, 5), 5), WHITE);
 	}
-	DrawPolyLinesEx(position, 6, size, rotation, 5, Colorf(RED.r, RED.g, RED.b, (int)255 / 50 * (50 -(size-100))));
+	DrawPolyLinesEx(position, 6, size, rotation, 5, Colorf(RED.r, RED.g, RED.b, (int)255 / 50 * (50 - (size - 100))));
 }
 
 bool HexBoss::collided(int damage, int p_id) {

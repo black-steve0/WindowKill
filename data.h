@@ -4,14 +4,13 @@
 #include "classes.h"
 
 enum {
-	FREEZE = 1, 
+	FREEZE = 1,
 	BURN = 2,
 };
 
 #define TICK2SEC  1000000000
 #define TICK2MSEC  1000000
 #define in :
-
 
 Window window(750, 750);
 Player player;

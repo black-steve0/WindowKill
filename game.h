@@ -16,9 +16,9 @@ void gameloop() {
 		ticks++;
 		if (ticks % 3 == 1) player.hit = 0;
 		if (ticks % 100 == 1)  enemies.push_back(
-			Enemy(EnemyIdCount++, 
-			player.position + Vector2f(window.size.x * (rand() % 2 * -2 + 1) + rand() % 100, window.size.y * (rand() % 2 * -2 + 1) + rand() % 100), 
-			rand()%4+3));
+			Enemy(EnemyIdCount++,
+				player.position + Vector2f(window.size.x * (rand() % 2 * -2 + 1) + rand() % 100, window.size.y * (rand() % 2 * -2 + 1) + rand() % 100),
+				rand() % 4 + 3));
 		ObjectOffset = Vector2f(0, 0);
 		expand();
 		shrink();

@@ -15,7 +15,7 @@ Enemy::Enemy(int p_id, Vector2f p_position, int p_sides) {
 		speed = 7 - sides;
 	}
 
-	effects = {0,0,0,0};
+	effects = { 0,0,0,0 };
 }
 
 void Enemy::update() {
@@ -26,7 +26,6 @@ void Enemy::update() {
 		VectorDirection.normalize();
 		position += VectorDirection * speed * (2 - log10(pow(effects[0], 2) * 5 + 10));
 		effects[0] -= ((effects[0] > 0) ? .1f : 0);
-
 	}
 	else {
 		bool collided = 0;
@@ -46,7 +45,6 @@ void Enemy::update() {
 }
 
 bool Enemy::collided(int p_id, int damage, int p_effects, Vector2f bulletDirection) {
-
 	bool hit = true;
 	for (int b_id in ids) {
 		if (b_id == p_id) hit = false;
@@ -65,7 +63,7 @@ bool Enemy::collided(int p_id, int damage, int p_effects, Vector2f bulletDirecti
 	}
 
 	if (health < 1) {
-		for (int i = 0; i < sides-1; i++) coinEntities.emplace_back(CoinEntity(CoinIdCount++, position, 1));
+		for (int i = 0; i < sides - 1; i++) coinEntities.emplace_back(CoinEntity(CoinIdCount++, position, 1));
 		for (int j = 0; j < enemies.size(); j++) {
 			if (enemies[j].id == id) {
 				enemies.erase(enemies.begin() + j, enemies.begin() + j + 1);

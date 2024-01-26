@@ -22,8 +22,19 @@ void Player::update() {
 			hit = true;
 		}
 	}
+	for (SnakeBossBody snakeBody in snakeBossBodies) {
+		if (CheckCollisionCircles(position, size, snakeBody.position, snakeBody.size) and !hit) {
+			if (position.x - snakeBody.position.x > 0 and position.y - snakeBody.position.y > 0) {
+				push -= (snakeBody.position - position) * 1;
+			}
+			else {
+				push += (position - snakeBody.position) * 1;
+			}
+			hit = true;
+		}
+	}
 
-	//position += push / 2;
+	position += push / 2;
 	push /= 2;
 
 	if (position.x < size + 1) position.x = size + 1;

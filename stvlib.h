@@ -122,7 +122,7 @@ struct Vector2f {
 	Vector2f(std::vector<float> vector2) { x = vector2[0]; y = vector2[1]; }
 	Vector2f(std::vector<double> vector2) { x = vector2[0]; y = vector2[1]; }
 
-	operator Vector2() const { 
+	operator Vector2() const {
 		Vector2 vector;
 		vector.x = x;
 		vector.y = y;
@@ -143,6 +143,6 @@ struct Vector2f {
 			x /= mag;
 			y /= mag;
 		}
-		return Vector2f(x,y);
+		return Vector2f(x, y);
 	}
 };

@@ -14,17 +14,17 @@ void CoinEntity::update() {
 	increment++;
 	position += ObjectOffset + Vector2f(log10(increment) / increment, (cos(increment * DEG2RAD) * RAD2DEG) / (increment * 3));
 	if (CheckCollisionCircles(position, radius, player.position, player.size)) {
-		coin+=value;
+		coin += value;
 		for (int i = 0; i < coinEntities.size(); i++) {
 			if (coinEntities[i].id == id) {
 				coinEntities.erase(coinEntities.begin() + i, coinEntities.begin() + i + 1);
 			}
 		}
 	}
-	else if (CheckCollisionCircles(position, player.size*10, player.position, player.size)) {
+	else if (CheckCollisionCircles(position, player.size * 10, player.position, player.size)) {
 		float rotation = 0;
 		rotation = bearing(position, player.position);
-		Vector2f VectorDirection = Vector2f(cos((rotation+90) * DEG2RAD), sin((rotation-90) * DEG2RAD));
+		Vector2f VectorDirection = Vector2f(cos((rotation + 90) * DEG2RAD), sin((rotation - 90) * DEG2RAD));
 		position += VectorDirection * 1 / ((player.position - position).magnitude() / 200);
 	}
 	else if (!CheckCollisionCircles(position, 1100, player.position, player.size)) {

@@ -3,10 +3,8 @@
 #include "classes.h"
 #include "data.h"
 
-float bearing(Vector2f position, Vector2f position2) {
-	Vector2f distance = position - position2;
-
-	return atan2(distance.x, distance.y) * 57.2957795;
+static inline float bearing(Vector2f position, Vector2f position2) {
+	return atan2(position.x - position2.x, position.y - position2.y) * 57.2957795;
 }
 
 void expand() {
@@ -60,11 +58,10 @@ void shoot() {
 	}
 }
 
-float min(float x, float y) {
+static inline float min(float x, float y) {
 	return x < y ? x : y;
 }
 
-
-float max(float x, float y) {
+static inline float max(float x, float y) {
 	return x > y ? x : y;
 }
