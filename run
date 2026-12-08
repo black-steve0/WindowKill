@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Launch WindowKill (must be built first with build_and_run.sh).
+cd "$(dirname "$(readlink -f "$0")")"
+if [ ! -x build/windowkill ]; then
+  echo "Not built yet - run ./build_and_run.sh first." >&2
+  exit 1
+fi
+exec ./build/windowkill
