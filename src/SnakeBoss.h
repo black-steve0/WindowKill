@@ -58,10 +58,7 @@ void SnakeBossBody::update() {
 		viewport = extra::create("Snake Boss View", snakeboss::viewportSize, snakeboss::viewportSize,
 			(int)(window.position.x + position.x - snakeboss::viewportSize / 2),
 			(int)(window.position.y + position.y - snakeboss::viewportSize / 2));
-		if (viewport) {
-			viewport->onDraw = snakeboss::drawViewport;
-			viewport->setAlwaysOnTop(true);
-		}
+		if (viewport) viewport->onDraw = snakeboss::drawViewport;
 	}
 	if (viewport) {
 		viewport->setPosition(Vector2f(

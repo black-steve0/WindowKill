@@ -5,6 +5,22 @@
 #include "player.h"
 #include "enemy.h"
 
+void drawWorld();
+
+namespace hexboss {
+	inline constexpr float viewportSize = 250.0f;
+	void drawViewport(extra::ExtraWindow& viewport);
+
+	inline void syncViewports() {
+		for (HexBoss& boss : hexBosses) {
+			if (!boss.viewport) continue;
+			boss.viewport->setPosition(Vector2f(
+				window.position.x + boss.position.x - viewportSize / 2,
+				window.position.y + boss.position.y - viewportSize / 2));
+		}
+	}
+}
+
 void HexBoss::update() {
 	position += ObjectOffset;
 	direction += ObjectOffset;
@@ -44,6 +60,18 @@ void HexBoss::update() {
 			direction = VectorDirection * -1000;
 		}
 	}
+
+	if (!viewport) {
+		viewport = extra::create("Hex Boss View", (int)hexboss::viewportSize, (int)hexboss::viewportSize,
+			(int)(window.position.x + position.x - hexboss::viewportSize / 2),
+			(int)(window.position.y + position.y - hexboss::viewportSize / 2));
+		if (viewport) viewport->onDraw = hexboss::drawViewport;
+	}
+	if (viewport) {
+		viewport->setPosition(Vector2f(
+			window.position.x + position.x - hexboss::viewportSize / 2,
+			window.position.y + position.y - hexboss::viewportSize / 2));
+	}
 }
 
 void HexBoss::draw() {
@@ -72,6 +100,7 @@ bool HexBoss::collided(int damage, int p_id) {
 		for (int i = 0; i < 15; i++) coinEntities.emplace_back(CoinEntity(CoinIdCount++, position, 5));
 		for (int j = 0; j < hexBosses.size(); j++) {
 			if (hexBosses[j].id == id) {
+				if (hexBosses[j].viewport) extra::destroy(hexBosses[j].viewport);
 				hexBosses.erase(hexBosses.begin() + j, hexBosses.begin() + j + 1);
 				return hit;
 			}
@@ -79,4 +108,16 @@ bool HexBoss::collided(int damage, int p_id) {
 	}
 
 	return hit;
+}
+
+namespace hexboss {
+	inline void drawViewport(extra::ExtraWindow& viewport) {
+		Camera2D camera{};
+		camera.target = Vector2{ viewport.position.x + viewportSize / 2 - window.position.x, viewport.position.y + viewportSize / 2 - window.position.y };
+		camera.offset = Vector2{ viewportSize / 2, viewportSize / 2 };
+		camera.zoom = 1.0f;
+		BeginMode2D(camera);
+		drawWorld();
+		EndMode2D();
+	}
 }

@@ -24,9 +24,28 @@ set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_subdirectory(${RAYLIB_DIR} raylib)
 
+# --- imgui -------------------------------------------------------------------
+set(IMGUI_DIR ${CMAKE_SOURCE_DIR}/third_party/imgui)
+if(NOT EXISTS ${IMGUI_DIR}/imgui.h)
+  message(FATAL_ERROR "third_party/imgui is missing.")
+endif()
+add_library(imgui STATIC
+  ${IMGUI_DIR}/imgui.cpp
+  ${IMGUI_DIR}/imgui_draw.cpp
+  ${IMGUI_DIR}/imgui_tables.cpp
+  ${IMGUI_DIR}/imgui_widgets.cpp
+  ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
+  ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp)
+target_include_directories(imgui PUBLIC
+  ${IMGUI_DIR}
+  ${IMGUI_DIR}/backends
+  ${RAYLIB_DIR}/src
+  ${RAYLIB_DIR}/src/external/glfw/include)
+target_link_libraries(imgui PUBLIC raylib ${CMAKE_DL_LIBS})
+
 # --- game -------------------------------------------------------------------
 add_executable(windowkill src/main.cpp)
-target_link_libraries(windowkill PRIVATE raylib)
+target_link_libraries(windowkill PRIVATE imgui raylib)
 
 # Dev multi-window support (src/multiwindow.h) talks to the GLFW that is
 # already built into raylib, so it needs GLFW's header.

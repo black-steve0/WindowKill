@@ -107,6 +107,7 @@ struct HexBoss {
 	int casting = 0;
 	int health = 75;
 	std::vector<int> ids;
+	extra::ExtraWindow* viewport = nullptr;
 
 	HexBoss(int p_id, Vector2f p_position) {
 		id = p_id;

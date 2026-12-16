@@ -6,6 +6,7 @@
 #include <vector>
 
 void Window::expand() {
+	if (devPauseExpand) return;
 	if (expansion.x > 0) {
 		float exp = ceil(expansion.x / 8);
 		window.size.x += exp;
@@ -33,6 +34,7 @@ void Window::expand() {
 }
 
 void Window::shrink() {
+    if (devPauseShrink) return;
     if (ticks % 5 != 1) return;
 
     if (window.size.x > 150 && window.size.y > 150) {

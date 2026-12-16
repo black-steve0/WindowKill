@@ -43,6 +43,10 @@ built into raylib. Run with `./build.sh --dev` (or `WINDOWKILL_DEV=1`):
 | F2  | close the newest one        |
 | F3  | close all extra windows     |
 
+Dev mode also shows an ImGui panel in its own separate OS window for pausing spawns/window shrinking/expansion,
+spawning enemies, coins and bosses, and changing player values. It is only shown when the game is started in
+dev mode. F4 shows/hides it.
+
 (Works while the game window **or** an extra window has focus.) By default an extra window is a viewport
 onto the game world: it shows whatever is under it on the screen.
 

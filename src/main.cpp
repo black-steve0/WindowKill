@@ -18,6 +18,7 @@ int main(int argc, char** argv) {
 	}
 
 	while (!WindowShouldClose()) {
+		devtools::beginFrame();
 		if (!shopOn) {
 			gameloop();
 		}
@@ -32,10 +33,12 @@ int main(int argc, char** argv) {
 		renderloop();
 		EndDrawing();
 
+		devtools::renderGui();       // separate ImGui window
 		extra::presentAll();         // ...and are shown on screen (after EndDrawing)
 	}
 
 	extra::destroyAll();             // must happen before CloseWindow()
+	devtools::shutdown();
 	CloseWindow();
 	return 0;
 }

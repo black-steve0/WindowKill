@@ -21,6 +21,11 @@ int ticks;
 int coin = 0;
 bool shopOn = 0;
 Vector2f expansion;
+bool devPauseSpawns = false;
+bool devPauseShrink = false;
+bool devPauseExpand = false;
+bool devGuiCapturesMouse = false;
+bool devGuiCapturesKeyboard = false;
 
 std::vector<Bullet> bullets;
 std::vector<Enemy> enemies;

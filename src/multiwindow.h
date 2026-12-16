@@ -67,6 +67,9 @@ namespace detail {
 		void (WK_GLAPI *framebufferTexture2D)(unsigned, unsigned, unsigned, unsigned, int) = nullptr;
 		void (WK_GLAPI *blitFramebuffer)(int, int, int, int, int, int, int, int, unsigned, unsigned) = nullptr;
 		void (WK_GLAPI *finish)() = nullptr;
+		void (WK_GLAPI *viewport)(int, int, int, int) = nullptr;
+		void (WK_GLAPI *clearColor)(float, float, float, float) = nullptr;
+		void (WK_GLAPI *clear)(unsigned) = nullptr;
 		bool loaded = false;
 
 		bool load() {   // needs a current GL context
@@ -77,8 +80,12 @@ namespace detail {
 			framebufferTexture2D = (decltype(framebufferTexture2D))glfwGetProcAddress("glFramebufferTexture2D");
 			blitFramebuffer      = (decltype(blitFramebuffer))glfwGetProcAddress("glBlitFramebuffer");
 			finish               = (decltype(finish))glfwGetProcAddress("glFinish");
+			viewport             = (decltype(viewport))glfwGetProcAddress("glViewport");
+			clearColor           = (decltype(clearColor))glfwGetProcAddress("glClearColor");
+			clear                = (decltype(clear))glfwGetProcAddress("glClear");
 			loaded = genFramebuffers && deleteFramebuffers && bindFramebuffer &&
-			         framebufferTexture2D && blitFramebuffer && finish;
+			         framebufferTexture2D && blitFramebuffer && finish &&
+			         viewport && clearColor && clear;
 			return loaded;
 		}
 	};
@@ -185,6 +192,8 @@ inline ExtraWindow* create(const std::string& title, int width, int height, int 
 	if (!niri::enabled) { glfwSetWindowPos(win->handle, x, y); win->appliedX = x; win->appliedY = y; }
 
 	windows.push_back(std::move(win));
+	if (!glfwGetWindowAttrib(main, GLFW_FLOATING))
+		glfwSetWindowAttrib(main, GLFW_FLOATING, GLFW_TRUE);   // keep the game window above extra windows
 	return windows.back().get();
 }
 
