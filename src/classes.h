@@ -1,6 +1,7 @@
 #pragma once
 
 #include "headers.h"
+#include "multiwindow.h"
 
 struct Window {
 	Vector2f size = Vector2f(400, 400);
@@ -21,7 +22,7 @@ struct Window {
 struct Player {
 	bool hit = 0;
 	Vector2f position;
-	int size = 25;
+	int size = 20;
 	Vector2f push;
 	float rotation;
 
@@ -144,6 +145,7 @@ struct SnakeBossBody {
 	int health = 25;
 	int leader = 0;
 	std::vector<int> ids;
+	extra::ExtraWindow* viewport = nullptr;
 
 	SnakeBossBody(int p_id, int p_targetId, bool p_leader, Vector2f p_position) {
 		id = p_id;

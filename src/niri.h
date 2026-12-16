@@ -1,10 +1,13 @@
 #pragma once
-// Moves the window through niri's IPC socket. Wayland clients can't position
+// Moves windows through niri's IPC socket. Wayland clients can't position
 // their own windows, but niri lets us do it with the move-floating-window action.
-// The window must be floating (window-rule { open-floating true }).
+// The windows must be floating (window-rule { open-floating true }).
 //
-// The game finds its own window by giving itself a unique title and looking it
-// up in niri's window list. It never moves "the focused window".
+// Every window finds itself by having a unique title and looking it up in niri's
+// window list. It never moves "the focused window".
+//   main window   : "Window Kill [<pid>]"
+//   extra windows : "Window Kill [<pid>] #<n>"      (see multiwindow.h)
+// Each window has its own Slot (id, last position sent); the socket is shared.
 // Set WINDOWKILL_DEBUG=1 to print what is happening to stderr.
 
 #include <cstdio>
@@ -23,14 +26,24 @@ namespace niri {
 	inline bool inited = false;
 	inline bool debug = false;
 	inline int fd = -1;
-	inline long long winId = -1;   // -1 = not known yet
-	inline int frame = 0;
-	inline int lookups = 0;
 	inline int logged = 0;
-	inline int lastX = INT_MIN, lastY = INT_MIN;
-	inline std::string title;
+	inline std::string baseTitle;
+
+	// Per-window state.
+	struct Slot {
+		std::string title;
+		long long winId = -1;      // -1 = not known yet
+		int frame = 0;
+		int lookups = 0;
+		int lastX = INT_MIN, lastY = INT_MIN;
+	};
+	inline Slot mainSlot;
+
+	// Unique title for extra window number n (what the compositor will see).
+	inline std::string titleFor(int n) { return baseTitle + " #" + std::to_string(n); }
 
 	inline void init() {
+		if (inited) return;
 		inited = true;
 		debug = getenv("WINDOWKILL_DEBUG") != nullptr;
 		const char* path = getenv("NIRI_SOCKET");
@@ -46,10 +59,11 @@ namespace niri {
 		}
 		timeval tv{0, 50000};
 		setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-		title = "Window Kill [" + std::to_string(getpid()) + "]";
-		SetWindowTitle(title.c_str());
+		baseTitle = "Window Kill [" + std::to_string(getpid()) + "]";
+		mainSlot.title = baseTitle;
+		SetWindowTitle(baseTitle.c_str());
 		enabled = true;
-		if (debug) fprintf(stderr, "[niri] connected, window title is \"%s\"\n", title.c_str());
+		if (debug) fprintf(stderr, "[niri] connected, window title is \"%s\"\n", baseTitle.c_str());
 	}
 
 	// Discard pending replies (log the first few in debug mode so errors are visible).
@@ -66,8 +80,8 @@ namespace niri {
 		return send(fd, s, n, MSG_NOSIGNAL) == (ssize_t)n;
 	}
 
-	// Ask niri for all windows and find the one with our unique title.
-	inline void findOwnId() {
+	// Ask niri for all windows and find the one with this slot's unique title.
+	inline void findOwnId(Slot& slot) {
 		drain();
 		if (!sendLine("\"Windows\"\n")) { enabled = false; return; }
 		std::string reply;
@@ -78,40 +92,43 @@ namespace niri {
 			reply.append(buf, n);
 			if (reply.back() == '\n') break;
 		}
-		std::string needle = "\"title\":\"" + title + "\"";
+		std::string needle = "\"title\":\"" + slot.title + "\"";
 		size_t t = reply.find(needle);
 		if (t == std::string::npos) {
-			if (debug) fprintf(stderr, "[niri] own window not in list yet (%zu bytes)\n", reply.size());
+			if (debug) fprintf(stderr, "[niri] \"%s\" not in window list yet (%zu bytes)\n", slot.title.c_str(), reply.size());
 			return;
 		}
 		size_t p = reply.rfind("\"id\":", t);
 		if (p == std::string::npos) p = reply.find("\"id\":", t); // in case id comes after title
 		if (p == std::string::npos) return;
-		winId = atoll(reply.c_str() + p + 5);
-		if (debug) fprintf(stderr, "[niri] own window id = %lld\n", winId);
+		slot.winId = atoll(reply.c_str() + p + 5);
+		if (debug) fprintf(stderr, "[niri] \"%s\" id = %lld\n", slot.title.c_str(), slot.winId);
 	}
 
 	// Returns true if niri handled the move (caller should not use SetWindowPosition).
-	inline bool setPosition(int x, int y) {
-		if (!inited) init();
+	inline bool setPosition(Slot& slot, int x, int y) {
+		init();
 		if (!enabled) return false;
-		frame++;
+		slot.frame++;
 
-		if (winId < 0) {
+		if (slot.winId < 0) {
 			// try every 10 frames for a while; the compositor needs a moment to learn the title
-			if (frame % 10 == 1 && lookups < 300) { lookups++; findOwnId(); }
-			if (winId < 0) return true;
+			if (slot.frame % 10 == 1 && slot.lookups < 300) { slot.lookups++; findOwnId(slot); }
+			if (slot.winId < 0) return true;
 		}
-		if (x == lastX && y == lastY) return true;
+		if (x == slot.lastX && y == slot.lastY) return true;
 
 		char msg[256];
 		snprintf(msg, sizeof(msg),
-			"{\"Action\":{\"MoveFloatingWindow\":{\"id\":%lld,\"x\":{\"SetFixed\":%d.0},\"y\":{\"SetFixed\":%d.0}}}}\n", winId, x, y);
+			"{\"Action\":{\"MoveFloatingWindow\":{\"id\":%lld,\"x\":{\"SetFixed\":%d.0},\"y\":{\"SetFixed\":%d.0}}}}\n", slot.winId, x, y);
 		drain();
 		if (sendLine(msg)) {
-			lastX = x; lastY = y;
+			slot.lastX = x; slot.lastY = y;
 			if (debug && logged < 8) fprintf(stderr, "[niri] sent %s", msg);
 		} else enabled = false;
 		return true;
 	}
+
+	// The main window.
+	inline bool setPosition(int x, int y) { return setPosition(mainSlot, x, y); }
 }

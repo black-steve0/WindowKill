@@ -10,8 +10,7 @@ inline Button::Button(Vector2f p_position, Vector2f p_size, std::string p_text, 
 	color = p_color;
 }
 
-Button close(Vector2f(), Vector2f(), "1"s, WHITE);
-using namespace std;
+Button closeButton(Vector2f(), Vector2f(), std::string("1"), Colorf(255, 255, 255));   // not "close": clashes with POSIX close()
 void shop123() {
-	DrawRectangleRoundedLines(Rectf(close.position, close.size), 5, 0, 10, WHITE);
+	DrawRectangleRoundedLinesEx(Rectf(closeButton.position, closeButton.size), 5, 0, 10, WHITE);   // raylib >= 5.5: the thick variant is ...Ex
 }

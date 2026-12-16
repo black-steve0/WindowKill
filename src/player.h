@@ -52,7 +52,7 @@ void Player::move(Vector2f vector) {
 }
 
 void Player::draw() {
-	DrawCircleLines(position.x, position.y, size, WHITE);
+	DrawCircleLinesEx(position, size, 3, WHITE);
 }
 
 void Player::shoot() {

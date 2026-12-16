@@ -1,0 +1,5 @@
+-xc++
+-std=c++17
+-Ithird_party/raylib/src
+-Ithird_party/raylib/src/external/glfw/include
+-Isrc

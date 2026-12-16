@@ -52,11 +52,9 @@ void gameloop() {
 	}
 }
 
-void renderloop() {
-	DrawRectangle(1, 1, window.size.x - 2, window.size.y - 2, BLACK);
-
-	if (!niri::setPosition((int)window.position.x, (int)window.position.y))
-		SetWindowPosition(window.position.x, window.position.y);
+// Everything that lives in the world (not the HUD). Positions are local to the
+// main window; extra windows (devtools.h) draw this with a shifted camera.
+void drawWorld() {
 	for (Bullet bullet : bullets) {
 		bullet.draw();
 	}
@@ -77,6 +75,16 @@ void renderloop() {
 	}
 
 	player.draw();
+}
+
+void renderloop() {
+	DrawRectangle(1, 1, window.size.x - 2, window.size.y - 2, BLACK);
+
+	if (!niri::setPosition((int)window.position.x, (int)window.position.y))
+		SetWindowPosition(window.position.x, window.position.y);
+
+	drawWorld();
+	snakeboss::syncViewports();
 	DrawCircle(27.5, 27.5, 5, PURPLE);
 	DrawTextEx(font, std::to_string(coin).c_str(), Vector2f(50, 0), 72, 0, PURPLE);
 }

@@ -76,5 +76,5 @@ bool Enemy::collided(int p_id, int damage, int p_effects, Vector2f bulletDirecti
 }
 
 void Enemy::draw() {
-	DrawPolyLinesEx(position, sides, size, rotation + 180, 5, (sides < 0) ? RED : (std::vector<Color>{ YELLOW, RED, SKYBLUE, PURPLE, GREEN } [sides - 3] ));
+	DrawPolyLinesEx(position, sides, size,  180 - 30 - rotation, 4, (sides < 0) ? RED : (std::vector<Color>{ YELLOW, RED, SKYBLUE, PURPLE, GREEN } [sides - 3] ));
 }
